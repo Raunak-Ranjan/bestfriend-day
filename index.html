@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy National Best Friend Day! 💖</title>
+    <style>
+        /* === CSS Variables for Easy Customization === */
+        :root {
+            --bg-gradient: radial-gradient(circle at top, #fff0f5, #e6e6fa, #e0f7fa);
+            --primary-color: #ffb6c1; /* Soft Pink */
+            --secondary-color: #dda0dd; /* Plum / Lavender */
+            --accent-color: #ffd700; /* Gold/Yellow for sparkles */
+            --text-dark: #5c4d5c;
+            --text-light: #8a738a;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            
+            /* Typography */
+            --font-heading: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-body: 'Quicksand', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* === Base & Reset === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* === Texture / Grain Overlay === */
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.25;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* === Typography === */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: linear-gradient(45deg, #ff6b81, #9b59b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 10px rgba(255, 182, 193, 0.3);
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* === Layout & Sections === */
+        section {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* === Scroll Reveal Classes === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* === Hero Section === */
+        .hero-buddies {
+            font-size: 3rem;
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .buddy {
+            animation: bounce 2s infinite cubic-bezier(0.28, 0.84, 0.42, 1);
+        }
+        .buddy:nth-child(2) { animation-delay: 0.2s; }
+        .buddy:nth-child(3) { animation-delay: 0.4s; }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+
+        /* === Typewriter Message === */
+        .message-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 800px;
+            border: 2px solid rgba(255,255,255,0.8);
+            position: relative;
+        }
+        .message-container::before {
+            content: "💌";
+            font-size: 2.5rem;
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        #typewriter {
+            min-height: 100px;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            border-right: 3px solid var(--primary-color);
+            padding-right: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        /* === Memory Lane (Polaroids) === */
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        
+        .polaroid {
+            background: white;
+            padding: 1rem 1rem 2rem 1rem;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        /* Random rotations for polaroids */
+        .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+        .polaroid:nth-child(3n) { transform: rotate(-1deg); }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 200px;
+            background: var(--bg-gradient);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .photo-placeholder img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    border-radius:4px;
+}
+
+        /* === Interactive Reasons (Gifts) === */
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 3rem;
+        }
+
+        .gift-container {
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .gift {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background: var(--primary-color);
+            border-radius: 10px;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gift::before { /* Ribbon vertical */
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: #fff;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .gift::after { /* Ribbon horizontal */
+            content: '';
+            position: absolute;
+            height: 20px;
+            width: 100%;
+            background: #fff;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .gift-lid {
+            position: absolute;
+            width: 110px;
+            height: 30px;
+            background: var(--secondary-color);
+            top: -15px;
+            left: -5px;
+            border-radius: 5px;
+            z-index: 3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            justify-content: center;
+        }
+        .gift-lid::before {
+            content: '🎀';
+            font-size: 2rem;
+            position: absolute;
+            top: -25px;
+        }
+
+        .gift-message {
+            position: absolute;
+            bottom: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            width: 160px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(0) scale(0.5);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            pointer-events: none;
+            border: 2px solid var(--primary-color);
+        }
+
+        /* Hover Animation for un-opened gift */
+        .gift-container:not(.opened):hover .gift {
+            animation: wiggle 0.5s infinite;
+        }
+
+        /* Open State */
+        .gift-container.opened .gift-lid {
+            transform: translateY(-60px) rotate(-15deg);
+            opacity: 0;
+        }
+        .gift-container.opened .gift-message {
+            opacity: 1;
+            transform: translateY(-110px) scale(1);
+            z-index: 4;
+        }
+
+        /* === Footer & Interactive Hug === */
+        .closing {
+            padding-bottom: 6rem;
+        }
+        
+        .hug-btn {
+            background: linear-gradient(135deg, #ff6b81, #ff9a9e);
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.3rem;
+            font-family: var(--font-heading);
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 107, 129, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            outline: none;
+        }
+        .hug-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(255, 107, 129, 0.4);
+        }
+        .hug-btn:active {
+            transform: translateY(2px) scale(0.98);
+        }
+
+        /* === Animations === */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: var(--primary-color); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); opacity: 1; }
+            80% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        /* === Floating Particles Container === */
+        #particles-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: floatUp linear forwards;
+        }
+
+        /* Virtual Hug Heart Burst */
+        .burst-heart {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 1000;
+            transition: transform 1s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 1s ease-out;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            section { padding: 3rem 1rem; }
+            .message-container { padding: 2rem 1.5rem; }
+            .polaroid-grid, .gifts-grid { gap: 1.5rem; }
+            h1 { line-height: 1.2; }
+        }
+
+    
+/* ===== iPhone 17 Mobile Optimization ===== */
+@media screen and (max-width: 430px) {
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    section {
+        min-height: auto;
+        padding: 60px 16px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        line-height: 1.15;
+    }
+
+    h2 {
+        font-size: 1.7rem;
+        line-height: 1.25;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    .message-container {
+        width: 100%;
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+    }
+
+    #typewriter {
+        font-size: 1.05rem;
+        min-height: auto;
+    }
+
+    .hero-buddies {
+        font-size: 2.2rem;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .polaroid-grid,
+    .gifts-grid {
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 1.2rem;
+    }
+
+    .polaroid {
+        transform: none !important;
+    }
+
+    .photo-placeholder {
+        height: 180px;
+    }
+
+    .gift-container {
+        height: 180px;
+    }
+
+    .gift-message {
+        width: 140px;
+        font-size: 0.85rem;
+    }
+
+    .hug-btn {
+        width: 100%;
+        max-width: 320px;
+        font-size: 1.1rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .scroll-indicator {
+        bottom: 1rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- Visual Overlays -->
+    <div class="grain-overlay"></div>
+    <div id="particles-container"></div>
+
+    <!-- Section 1: Hero -->
+    <section class="hero" id="home">
+        <h1 class="reveal">Happy National<br>Best Friend Day!</h1>
+        <p class="reveal" style="transition-delay: 0.2s; font-size: 1.3rem;">To my favorite human in the entire universe ✨</p>
+        <div class="hero-buddies reveal" style="transition-delay: 0.4s;">
+            <div class="buddy">🐰</div>
+            <div class="buddy">💖</div>
+            <div class="buddy">🐱</div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- Section 2: Heartfelt Message (Typewriter Effect) -->
+    <section id="message-section">
+        <div class="message-container reveal">
+            <span id="typewriter"></span>
+        </div>
+    </section>
+
+    <!-- Section 3: Memory Lane -->
+    <section id="memories">
+        <h2 class="reveal">A Little Trip Down Memory Lane 📸</h2>
+        <p class="reveal" style="transition-delay: 0.1s;">Every moment is an adventure with you!</p>
+        
+       <div class="polaroid reveal" style="transition-delay: 0.2s;">
+    <div class="photo-placeholder">
+        <img src="photo1.png" alt="Memory 1">
+    </div>
+    <p>That time we laughed until we literally cried</p>
+</div>
+
+            <div class="polaroid reveal" style="transition-delay: 0.3s;">
+    <div class="photo-placeholder">
+        <img src="photo2.jpg" alt="Memory 2">
+    </div>
+    <p>Our mandatory late-night food runs</p>
+</div>
+
+            <div class="polaroid reveal" style="transition-delay: 0.4s;">
+    <div class="photo-placeholder">
+        <img src="photo3.jpg" alt="Memory 3">
+    </div>
+    <p>Supporting each other through everything</p>
+</div>
+    </section>
+
+    <!-- Section 4: Interactive Reasons -->
+    <section id="reasons">
+        <h2 class="reveal">Why You're The Absolute Best 🎁</h2>
+        <p class="reveal" style="transition-delay: 0.1s;">Tap the gifts to open them!</p>
+        
+        <div class="gifts-grid">
+            <!-- Gift 1 -->
+            <div class="gift-container reveal" style="transition-delay: 0.2s;" onclick="toggleGift(this)">
+                <div class="gift">
+                    <div class="gift-lid"></div>
+                </div>
+                <div class="gift-message">You have the best sense of humor! 😂</div>
+            </div>
+            <!-- Gift 2 -->
+            <div class="gift-container reveal" style="transition-delay: 0.3s;" onclick="toggleGift(this)">
+                <div class="gift" style="background: var(--secondary-color);">
+                    <div class="gift-lid" style="background: var(--primary-color);"></div>
+                </div>
+                <div class="gift-message">You always listen without judging. 🥺</div>
+            </div>
+            <!-- Gift 3 -->
+            <div class="gift-container reveal" style="transition-delay: 0.4s;" onclick="toggleGift(this)">
+                <div class="gift" style="background: #a0e8af;">
+                    <div class="gift-lid" style="background: #ffb6c1;"></div>
+                </div>
+                <div class="gift-message">Your energy is perfectly chaotic! 🌪️💖</div>
+            </div>
+             <!-- Gift 4 -->
+             <div class="gift-container reveal" style="transition-delay: 0.5s;" onclick="toggleGift(this)">
+                <div class="gift" style="background: #ffdfba;">
+                    <div class="gift-lid" style="background: #b5b9ff;"></div>
+                </div>
+                <div class="gift-message">Life is just better with you in it! 🌸</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Closing -->
+    <section class="closing">
+        <h2 class="reveal">Here's to a million more memories! 🥂</h2>
+        <p class="reveal" style="transition-delay: 0.1s;">Love you endlessly, bestie!</p>
+        <button class="hug-btn reveal" style="transition-delay: 0.2s;" onclick="sendVirtualHug(event)">
+            Send a Virtual Hug 🤗
+        </button>
+    </section>
+
+    <script>
+        // === 1. Background Floating Particles ===
+        const particlesContainer = document.getElementById('particles-container');
+        const emojis = ['💖', '✨', '🌸', '🐰', '🦋', '🎈', '🧸', '🌟', '🌷'];
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Randomize properties
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            const randomLeft = Math.random() * 100; // 0 to 100vw
+            const randomDuration = 8 + Math.random() * 10; // 8s to 18s
+            const randomSize = 0.8 + Math.random() * 1.5; // Scale
+
+            particle.innerText = randomEmoji;
+            particle.style.left = `${randomLeft}vw`;
+            particle.style.bottom = `-50px`;
+            particle.style.animationDuration = `${randomDuration}s`;
+            particle.style.transform = `scale(${randomSize})`;
+
+            particlesContainer.appendChild(particle);
+
+            // Remove particle after animation completes to keep DOM clean
+            setTimeout(() => {
+                particle.remove();
+            }, randomDuration * 1000);
+        }
+
+        // Spawn a new particle every 800ms
+        setInterval(createParticle, 800);
+        // Initial spawn
+        for(let i=0; i<5; i++) { setTimeout(createParticle, i * 200); }
+
+
+        // === 2. Scroll Reveal & Typewriter Trigger (Intersection Observer) ===
+        const revealElements = document.querySelectorAll('.reveal');
+        const typewriterEl = document.getElementById('typewriter');
+        const messageText = "I just wanted to take a moment today to remind you how incredibly special you are to me. Through all the ups, downs, random adventures, and late-night talks, you've been my constant. Thank you for being you! 💕";
+        let isTypingStarted = false;
+
+        function typeWriterEffect(text, element, speed = 40) {
+            let i = 0;
+            element.innerHTML = ""; // Clear initial
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    // Remove blinking cursor when done
+                    element.style.animation = "none";
+                    element.style.borderRight = "none";
+                }
+            }
+            type();
+        }
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Add active class for CSS transitions
+                    entry.target.classList.add('active');
+                    
+                    // Trigger typewriter if it's the message section
+                    if (entry.target.closest('#message-section') && !isTypingStarted) {
+                        isTypingStarted = true;
+                        // Slight delay before typing starts for dramatic effect
+                        setTimeout(() => {
+                            typeWriterEffect(messageText, typewriterEl);
+                        }, 500);
+                    }
+                    
+                    // Stop observing once revealed
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => observer.observe(el));
+
+
+        // === 3. Interactive Gifts ===
+        function toggleGift(element) {
+            // Prevent re-triggering if already opened
+            if(element.classList.contains('opened')) return;
+            
+            element.classList.add('opened');
+            
+            // Play pop sound
+            if (typeof sfxPop !== 'undefined') {
+                sfxPop.currentTime = 0;
+                sfxPop.play().catch(e => console.log("Audio play error:", e));
+            }
+            
+            // Create a small confetti pop above the gift
+            createMiniPop(element);
+        }
+
+        function createMiniPop(parentEl) {
+            const rect = parentEl.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + 50; // slightly above
+
+            for(let i=0; i<8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.innerText = '✨';
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = `${x}px`;
+                sparkle.style.top = `${y}px`;
+                sparkle.style.fontSize = '1.5rem';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '999';
+                
+                const angle = (i / 8) * Math.PI * 2;
+                const distance = 40 + Math.random() * 30;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                sparkle.style.transition = 'all 0.6s cubic-bezier(0.1, 0.8, 0.3, 1)';
+                
+                document.body.appendChild(sparkle);
+
+                // Animate outward
+                requestAnimationFrame(() => {
+                    sparkle.style.transform = `translate(${tx}px, ${ty}px) scale(0)`;
+                    sparkle.style.opacity = '0';
+                });
+
+                setTimeout(() => sparkle.remove(), 600);
+            }
+        }
+
+
+        // === 4. Virtual Hug Button Explosion ===
+        function sendVirtualHug(event) {
+            const btn = event.target;
+            const rect = btn.getBoundingClientRect();
+            
+            // Change button text temporarily
+            const originalText = btn.innerText;
+            btn.innerText = "Hug Sent! 🥰";
+            btn.style.pointerEvents = 'none'; // disable clicks during animation
+
+            // Play hug sound
+            if (typeof sfxHug !== 'undefined') {
+                sfxHug.currentTime = 0;
+                sfxHug.play().catch(e => console.log("Audio play error:", e));
+            }
+
+            // Center of the button
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // Create 30 hearts radiating outward
+            const heartCount = 40;
+            const hugEmojis = ['💖', '💕', '💗', '💓', '🥰', '🤗'];
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('burst-heart');
+                heart.innerText = hugEmojis[Math.floor(Math.random() * hugEmojis.length)];
+                
+                heart.style.left = `${centerX - 16}px`; // center alignment offset
+                heart.style.top = `${centerY - 16}px`;
+
+                document.body.appendChild(heart);
+
+                // Calculate random circular trajectory
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 50 + Math.random() * 250; // Random distance
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 100; // Slight upward bias
+                
+                const rotation = Math.random() * 360;
+
+                // Force reflow
+                heart.getBoundingClientRect();
+
+                // Apply animation
+                heart.style.transform = `translate(${tx}px, ${ty}px) rotate(${rotation}deg) scale(${Math.random() + 0.5})`;
+                heart.style.opacity = '0';
+
+                // Cleanup
+                setTimeout(() => {
+                    heart.remove();
+                }, 1000);
+            }
+
+            // Reset button
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.pointerEvents = 'auto';
+            }, 2500);
+        }
+
+        // === 5. Audio Setup & Background Music ===
+        const sfxPop = new Audio('https://actions.google.com/sounds/v1/cartoon/pop.ogg');
+        const sfxHug = new Audio('https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg');
+        
+        // Background music setup 
+        // Note: You can replace this URL with a path to your own local mp3 file like 'my-music.mp3'
+        const bgMusic = new Audio('my-music.mp3'); 
+        bgMusic.volume = 0.25; // Set volume to 25%
+        bgMusic.loop = true;
+
+        let musicStarted = false;
+
+        // Start background music on the first user interaction anywhere on the page
+        const startMusic = () => {
+            if (!musicStarted) {
+                bgMusic.play().then(() => {
+                    musicStarted = true;
+                    // Remove listeners once music starts successfully
+                    document.body.removeEventListener('pointerdown', startMusic);
+                    document.body.removeEventListener('keydown', startMusic);
+                }).catch(err => console.log("Waiting for user interaction to play audio..."));
+            }
+        };
+
+        // Listen for standard interactions to bypass browser autoplay policies
+        document.body.addEventListener('pointerdown', startMusic);
+        document.body.addEventListener('keydown', startMusic);
+
+    </script>
+</body>
+</html>
